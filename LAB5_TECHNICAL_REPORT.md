@@ -144,39 +144,18 @@ On top of the core lab requirements, our team also implemented all six extension
 
 ---
 
-## 8. Section XIII — Guide Questions (#12–#21)
+## 8. Section XIII — Guide Questions
 
-**12. What is the role of Laravel in an IoT monitoring system?**  
-Laravel serves as the backend between our ESP32 hardware and the web users. It receives JSON readings through REST API routes, checks the device token, validates the sensor values, saves the data to MySQL using Eloquent, handles pump commands, and displays everything on the Blade web dashboard.
-
-**13. Why should an ESP32 send data through a REST API instead of connecting directly to MySQL?**  
-If the ESP32 connected straight to MySQL, we would have to put our database username and password inside the ESP32 code and open port 3306 over the network, which is unsafe. Going through a REST API keeps the database hidden behind Laravel, lets us check bearer tokens and validate inputs first, and makes it easy to use HTTPS in production.
-
-**14. What is the purpose of the `SensorReading` Eloquent model?**  
-The `SensorReading` model connects our PHP code to the `sensor_readings` table in MySQL so we can query and insert rows without writing raw SQL. Its `$fillable` array lists which fields (`device_id`, `temperature`, `humidity`, `recorded_at`) are safe for mass assignment, and `casts()` turns `temperature` and `humidity` into floats and `recorded_at` into a datetime object automatically.
-
-**15. Why is input validation necessary when accepting sensor readings?**  
-Sensors can glitch and send bad readings like `NaN`, `150 °C`, or `120 %` humidity, and someone could also send incomplete or wrong JSON. Validation makes sure every required field is present and within realistic limits (`-40` to `85 °C` and `0` to `100 %`) before anything gets saved to MySQL, keeping our database and dashboard charts accurate.
-
-**16. What is the difference between HTTP status codes `201`, `401`, and `422`?**
-- **`201 Created`**: The request was valid and authenticated, and Laravel successfully created a new record in the database.
-- **`401 Unauthorized`**: The `Authorization: Bearer` token was missing or did not match `IOT_DEVICE_TOKEN`, so access was denied.
-- **`422 Unprocessable Entity`**: The device was authorized and sent valid JSON, but the data itself failed validation (like missing fields or values out of range).
-
-**17. How does the bearer token help protect the API?**  
-The bearer token works like a shared secret key between the ESP32 and Laravel. Before saving any reading or changing a pump command, Laravel checks the `Authorization: Bearer` header against `IOT_DEVICE_TOKEN` in `.env` using `hash_equals()`. Any request without the right token is blocked with HTTP `401`, stopping random people on the network from sending fake sensor data.
-
-**18. Why must the ESP32 use the computer's LAN IP address instead of `localhost`?**  
-`localhost` (`127.0.0.1`) always means "this same device." If we put `127.0.0.1` in the ESP32 code, the ESP32 tries to connect to itself instead of our laptop running Laravel. Using our computer's Wi-Fi IPv4 address (with Laravel running on `0.0.0.0:8000`) lets the ESP32 reach the server over the local network.
-
-**19. What happens if Wi-Fi is interrupted while the ESP32 is transmitting?**  
-The HTTP `POST` request fails (returning a negative error code from `HTTPClient`) or gets skipped if the Wi-Fi check sees it is disconnected, and that reading is not saved unless the sketch stores it locally for retry. On our dashboard, `last_seen_at` stops updating, so after 60 seconds the device health status switches to **Offline** until Wi-Fi comes back and the ESP32 starts posting again.
-
-**20. How would you modify the dashboard to refresh readings automatically every five seconds?**  
-We add a JavaScript function that uses `fetch('/api/iot/readings')` (and `fetch('/api/iot/devices')`), reads the JSON response, and updates the cards, chart, and table rows in the DOM. Running that function inside `setInterval(..., 5000)` refreshes the data every 5 seconds without reloading the whole page.
-
-**21. How could you extend the system to control a water pump or trigger a temperature alert?**  
-For temperature alerts, we compare the latest temperature against a configurable threshold (like `32.0 °C`) and show a warning banner and highlighted rows on the dashboard (or send an email/notification from Laravel). For water-pump control, we save each device's `pump_status` (`ON` / `OFF`) in the `iot_devices` table, let the user toggle it from the dashboard, and expose a Bearer-protected command endpoint (`GET /api/iot/devices/{deviceId}/command`) that the ESP32 polls. On the hardware side, the ESP32 must trigger the pump through a relay module or MOSFET driver with an external power supply rather than driving it directly from a GPIO pin.
+12. What is the role of Laravel in an IoT monitoring system?
+13. Why should an ESP32 send data through a REST API instead of connecting directly to MySQL?
+14. What is the purpose of the `SensorReading` Eloquent model?
+15. Why is input validation necessary when accepting sensor readings?
+16. What is the difference between HTTP status codes `201`, `401`, and `422`?
+17. How does the bearer token help protect the API?
+18. Why must the ESP32 use the computer's LAN IP address instead of `localhost`?
+19. What happens if Wi-Fi is interrupted while the ESP32 is transmitting?
+20. How would you modify the dashboard to refresh readings automatically every five seconds?
+21. How could you extend the system to control a water pump or trigger a temperature alert?
 
 ---
 
