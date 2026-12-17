@@ -1,0 +1,1 @@
+<img src="{{ asset('images/logo.png') }}" class="w-24 h-24 rounded-full border-2 border-cyan-400 shadow-[0_0_25px_rgba(34,211,238,0.9)] object-cover brightness-150 contrast-125" alt="Wolves Logo" />
