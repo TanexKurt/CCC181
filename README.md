@@ -7,53 +7,48 @@
 <a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
 </p>
 
-## About Laravel
+# Laboratory No. 5 — Smart Greenhouse Monitoring System (ESP32 + Laravel 12)
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+**Team Members:** Kurt Nathan Gabinete, Carl Hovan Chan, Sean Marie Rabago  
+**Instructor:** Ma'am Phoebe  
+**Technical Report:** [LAB5_TECHNICAL_REPORT.md](LAB5_TECHNICAL_REPORT.md)
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+---
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Lab 5 Screenshots
 
-## Learning Laravel
+### 1. System Architecture Diagram
+![System Architecture Diagram](docs/screenshots/01-system-architecture.png)
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+### 2. Environment Configuration (`.env` — Database & API Logs)
+![Environment Configuration - Database](docs/screenshots/02-env-config-db.png)
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### 3. Environment Configuration (`.env` — IoT Device Token)
+![Environment Configuration - IoT Device Token](docs/screenshots/03-env-config-token.png)
 
-## Laravel Sponsors
+### 4. Laravel Database Migrations (`php artisan migrate:status`)
+![Laravel Migration Status](docs/screenshots/04-migrate-status.png)
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+### 5. `SensorDashboardController` & Laravel Server (`0.0.0.0:8000`)
+![SensorDashboardController and Artisan Serve](docs/screenshots/05-dashboard-controller-serve.png)
 
-### Premium Partners
+### 6. phpMyAdmin — `iot_laravel.sensor_readings` Table
+![phpMyAdmin Sensor Readings](docs/screenshots/06-phpmyadmin-sensor-readings.png)
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+### 7. ESP32 Sketch (`sketch_dec17a.ino`) & Arduino Serial Monitor (`HTTP 201`)
+![ESP32 Sketch and Serial Monitor](docs/screenshots/07-esp32-arduino-serial-monitor.png)
 
-## Contributing
+### 8. REST API Response — `GET /api/iot/readings` (Raw JSON)
+![GET /api/iot/readings Raw JSON](docs/screenshots/08-api-readings-raw-json.png)
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### 9. REST API Response — `GET /api/iot/readings` (Pretty-Printed JSON)
+![GET /api/iot/readings Pretty JSON](docs/screenshots/09-api-readings-pretty-json.png)
 
-## Code of Conduct
+### 10. Smart Greenhouse Monitoring Dashboard (Initial Version)
+![Initial Dashboard](docs/screenshots/10-dashboard-initial.png)
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+### 11. Smart Greenhouse Dashboard — Chart.js, Device Filter, Alert Threshold & Device Health
+![Dashboard with Chart.js and Device Health](docs/screenshots/11-dashboard-chart-and-health.png)
 
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+### 12. Smart Greenhouse Dashboard — Recent Sensor Readings & High Temp Alerts
+![Dashboard Recent Sensor Readings Table](docs/screenshots/12-dashboard-readings-alerts.png)
