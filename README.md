@@ -15,6 +15,16 @@
 
 ---
 
+## Hardware Demonstration — Physical ESP32 Live Integration
+
+### Physical ESP32 Board with Live Smart Greenhouse Dashboard
+![Physical ESP32 with Live Smart Greenhouse Dashboard](docs/screenshots/00a-esp32-hardware-live-dashboard.jpg)
+
+### Physical ESP32 Board with Live Laravel `/api/iot/readings` Logs
+![Physical ESP32 with Live Laravel API Logs](docs/screenshots/00b-esp32-hardware-laravel-logs.jpg)
+
+---
+
 ## Lab 5 Screenshots
 
 ### 1. System Architecture Diagram
